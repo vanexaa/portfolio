@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experience | Vanessa's Portfolio</title>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="experience.css">
+</head>
+<body>
+
+<header>
+    <div class="menu-toggle" onclick="document.querySelector('.navbar').classList.toggle('active')">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <nav class="navbar">
+        <a href="index.html">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="projects.html">Projects</a>
+        <a href="experience.html" class="active">Experience</a>
+        <a href="contacts.html">Contact</a>
+    </nav>
+</header>
+
+<section class="experience">
+    <h2 class="heading">My <span>Experience</span></h2>
+
+    <div class="experience-wrapper">
+
+        <!-- timeline context -->
+        <div class="experience-timeline">
+            <div class="timeline-item">
+                <h3>President, PUPQC Commonwealth IT Society (Present)</h3>
+                <p>Lead the organization’s vision and initiatives, oversee all operations, and guide the executive team to achieve impactful projects for members.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Vice President for External Affairs, PUPQC Commonwealth IT Society (2024-2025)</h3>
+                <p>Secured partnerships with Far Eastern University, University of the Philippines, and AcadArena for key events. Supervised six committees to ensure event success throughout the term.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Commissioner, COMELEC & Representative, (Present)</h3>
+                <p>Handled student governance responsibilities and represented COMMITS in organizing and coordinating college activities and programs.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Sunday School Teacher</h3>
+                <p>Guide and mentor children weekly, creating engaging lessons and activities that teach values and moral responsibility. Strengthened communication and mentorship skills.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Early Leadership (Elementary & High School)</h3>
+                <p>Photojournalism School Representative, attended seminars and competitions, and held various officer positions. Led academic projects such as Quantitative and Qualitative Research, developing responsibility, adaptability, and team guidance skills.</p>
+            </div>
+        </div>
+
+        <!-- parallax -->
+        <section class="parallax">
+            <div class="parallax-content">
+                <h2>Leadership in Action</h2>
+                <p>From guiding teams to mentoring others, every step of my journey shaped who I am today.</p>
+            </div>
+        </section>
+
+        <!-- pics -->
+        <h2 class="gallery-heading">Experience <span>Gallery</span></h2>
+        <div class="gallery-slider">
+            <div class="gallery-track">
+                <img src="1.jpg" alt="Experience 1">
+                <img src="2.jpg" alt="Experience 2">
+                <img src="3.jpg" alt="Experience 3">
+                <img src="4.jpg" alt="Experience 4">
+                <img src="5.jpg" alt="Experience 5">
+                <img src="6.jpg" alt="Experience 6">
+                <img src="7.jpg" alt="Experience 7">
+                <img src="8.jpg" alt="Experience 8">
+                <img src="9.jpg" alt="Experience 9">
+                <img src="10.jpg" alt="Experience 10">
+                <img src="11.jpg" alt="Experience 11">
+                <img src="12.jpg" alt="Experience 12">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-social">
+            <a href="https://github.com/vanexaa"><i class="ri-github-fill"></i></a>
+            <a href="https://www.linkedin.com/in/vanessa-reuteras-354552333/"><i class="ri-linkedin-box-fill"></i></a>
+            <a href="https://www.facebook.com/vanessa.reuteras"><i class="ri-facebook-circle-fill"></i></a>
+            <a href="mailto:reuterasvanessa@gmail.com"><i class="ri-mail-send-line"></i></a>
+        </div>
+        <p class="footer-text">© 2025 All Rights Reserved</p>
+    </div>
+</footer>
+
+<script>
+// slider ng gallery
+const galleryTrack = document.querySelector('.gallery-track');
+let isDown = false;
+let startX;
+let scrollLeft;
+
+galleryTrack.addEventListener('mousedown', e => {
+    isDown = true;
+    galleryTrack.classList.add('active');
+    startX = e.pageX - galleryTrack.offsetLeft;
+    scrollLeft = galleryTrack.scrollLeft;
+});
+galleryTrack.addEventListener('mouseleave', () => {
+    isDown = false;
+    galleryTrack.classList.remove('active');
+});
+galleryTrack.addEventListener('mouseup', () => {
+    isDown = false;
+    galleryTrack.classList.remove('active');
+});
+galleryTrack.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - galleryTrack.offsetLeft;
+    const walk = (x - startX) * 2; 
+    galleryTrack.scrollLeft = scrollLeft - walk;
+});
+</script>
+
+</body>
+</html>

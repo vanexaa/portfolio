@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+html, body { overflow-x:hidden; overflow-y:visible; }
+body {
+    min-height:100vh;
+    background: linear-gradient(135deg, #000000, #0a0a33, #001f3f, #22d3ee);
+    background-size:200% 200%;
+    animation:gradientMove 10s ease infinite;
+    color:#fff;
+    padding-top:90px;
+}
+@keyframes gradientMove {
+    0%{background-position:0% 50%;} 
+    50%{background-position:100% 50%;} 
+    100%{background-position:0% 50%;} 
+}
+
+/* Navbar */
+header { 
+    position: fixed; 
+    top:0; 
+    left:0; 
+    width:100%; 
+    z-index:1000; 
+    background: rgba(0,0,0,0.25); 
+    backdrop-filter: blur(12px); 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    padding:20px 5%; 
+    border-bottom:1px solid rgba(255,255,255,0.1); 
+    transition: background 0.4s ease, backdrop-filter 0.4s ease; 
+}
+
+.navbar { 
+    display:flex; 
+    align-items:center; 
+    transition:0.5s; 
+}
+.navbar a { 
+    font-size:18px; 
+    color:#fff; 
+    text-decoration:none; 
+    font-weight:500; 
+    margin-left:35px; 
+    border-bottom:2px solid transparent; 
+    transition:0.5s; 
+}
+.navbar a:hover, .navbar a.active { 
+    border-color:#22d3ee; 
+    text-shadow:0 0 10px #22d3ee,0 0 20px #22d3ee; 
+}
+
+.menu-toggle { 
+    display:none; 
+    flex-direction:column; 
+    justify-content:space-around; 
+    cursor:pointer; 
+    width:30px; 
+    height:22px; 
+}
+
+.menu-toggle span { 
+    height:3px; 
+    width:100%; 
+    background:#fff; 
+    border-radius:2px; 
+    transition:0.3s; 
+}
+
+@media(max-width:768px){ 
+    header{justify-content:space-between;} 
+    .menu-toggle{display:flex;} 
+    .navbar{position:absolute; 
+        top:80px; 
+        right:5%; 
+        background:rgba(0,0,0,0.85); 
+        border:1px solid rgba(255,255,255,0.2); 
+        border-radius:15px; 
+        backdrop-filter:blur(20px); 
+        flex-direction:column; 
+        align-items:flex-start; 
+        width:200px; 
+        padding:20px; 
+        display:none;} 
+        .navbar.active{display:flex;} 
+        .navbar a{margin:10px 0; font-size:16px;} 
+    }
+
+/* Experience Sec */
+.experience { 
+    text-align:center; 
+    padding:120px 5% 100px; 
+}
+
+.experience .heading { 
+    font-size:40px; 
+    margin-bottom:30px; 
+    color:#fff; 
+}
+
+.experience .heading span { 
+    color:#22d3ee; 
+}
+
+.experience-wrapper { 
+    display:flex; 
+    flex-direction:column; 
+    align-items:center; 
+    gap:50px; 
+}
+
+/* timeline */
+.experience-timeline { 
+    display:flex; 
+    flex-direction:column; 
+    gap:30px; 
+    width:100%; 
+    max-width:900px; 
+}
+
+.timeline-item { 
+    background:rgba(255,255,255,0.1); 
+    border:2px solid rgba(255,255,255,0.2); 
+    border-radius:20px; 
+    padding:30px 40px; 
+    backdrop-filter:blur(15px); 
+    transition: transform 0.4s ease, box-shadow 0.4s ease; 
+}
+
+.timeline-item:hover { 
+    transform:translateY(-10px); 
+    box-shadow:0 0 25px #22d3ee; 
+}
+
+.timeline-item h3 { 
+    font-size:20px; 
+    margin-bottom:10px; 
+    color:#fff; 
+}
+
+.timeline-item p { 
+    font-size:16px; 
+    color:#ddd; 
+}
+
+
+.parallax {
+    position: relative;
+    width: 100%;
+    min-height: 500px;
+    background-image: url('last.png'); 
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 50px 0;
+}
+.parallax-content {
+    background: rgba(0,0,0,0.55);
+    padding: 50px 40px;
+    border-radius: 20px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+.parallax-content h2 {
+    font-size: 40px;
+    color: #fff;
+    margin-bottom: 15px;
+}
+.parallax-content p {
+    font-size: 18px;
+    color: #ddd;
+}
+
+/* pics */
+.gallery-heading { 
+    font-size:36px; 
+    margin:40px 0 20px; 
+}
+
+.gallery-heading span { 
+    color:#22d3ee; 
+}
+
+.gallery-slider { 
+    width: 100%; 
+    overflow-x: auto; 
+    padding-bottom:10px; 
+}
+.gallery-track { 
+    display:flex; 
+    gap:15px; 
+    cursor: grab; 
+}
+
+.gallery-track.active { 
+    cursor: grabbing; 
+}
+.gallery-track img { 
+    width:220px; 
+    height:150px; 
+    object-fit:cover; 
+    border-radius:12px; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+.gallery-track img:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 0 15px #22d3ee; 
+}
+
+/* Footer */
+footer { 
+    width:100%; 
+    background: rgba(0,0,0,0.25); 
+    backdrop-filter:blur(10px); 
+    padding:20px 0; 
+    display:flex; 
+    justify-content:center; 
+    align-items:center; 
+    flex-direction:column; 
+    gap:20px; 
+}
+
+.footer-social a { 
+    display:inline-flex; 
+    padding:10px; 
+    border:2px solid #fff; 
+    border-radius:50%; 
+    font-size:20px; 
+    color:#fff; 
+    text-decoration:none; 
+    margin:0 8px; 
+    transition:0.4s ease; 
+}
+
+.footer-social a:hover { 
+    background:#22d3ee; 
+    box-shadow:0 0 15px #22d3ee; 
+    color:#000; 
+}
+
+.footer-text { 
+    color:#fff; 
+    font-size:14px; 
+    text-align:center; 
+    margin:0; 
+}
+
+
+@media(max-width:1024px){ 
+    .experience 
+    .heading{
+        font-size:34px;} 
+    .timeline-item{
+        padding:25px 30px;} 
+    .parallax-content h2 { 
+        font-size:34px; } 
+    .parallax-content p { 
+        font-size:16px; }
+}
+@media(max-width:768px){ 
+    .experience .heading{
+        font-size:32px;} 
+    .timeline-item{
+        padding:20px 25px;} 
+    .gallery-track img{
+        width:160px;
+        height:120px;} 
+    .parallax { 
+        min-height:400px; }
+    .parallax-content h2 { 
+        font-size:28px; } 
+    .parallax-content p { 
+        font-size:14px; }
+}
+@media(max-width:480px){ 
+    .experience 
+    .heading{
+        font-size:30px;} 
+    .timeline-item{
+        padding:15px 20px;} 
+    .gallery-track img{
+        width:120px;
+        height:90px;} 
+    .parallax { 
+        min-height:350px; }
+    .parallax-content h2 { 
+        font-size:24px; } 
+    .parallax-content p { 
+        font-size:12px; }
+}

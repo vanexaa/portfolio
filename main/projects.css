@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+html, body {
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000, #0a0a33, #001f3f, #22d3ee);
+  background-size: 200% 200%;
+  animation: gradientMove 10s ease infinite;
+  color: #fff;
+  padding-top: 90px;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🧭 Navbar */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 5%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background 0.4s ease, backdrop-filter 0.4s ease;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  transition: 0.5s;
+}
+
+.navbar a {
+  font-size: 18px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  margin-left: 35px;
+  border-bottom: 2px solid transparent;
+  transition: 0.5s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+  border-color: #22d3ee;
+  text-shadow: 0 0 10px #22d3ee, 0 0 20px #22d3ee;
+}
+
+/* 🍔 Hamburger */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  cursor: pointer;
+  width: 30px;
+  height: 22px;
+}
+
+.menu-toggle span {
+  height: 3px;
+  width: 100%;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+@media (max-width: 768px) {
+  header {
+    justify-content: space-between;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .navbar {
+    position: absolute;
+    top: 80px;
+    right: 5%;
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    align-items: flex-start;
+    width: 200px;
+    padding: 20px;
+    display: none;
+  }
+
+  .navbar.active {
+    display: flex;
+  }
+
+  .navbar a {
+    margin: 10px 0;
+    font-size: 16px;
+  }
+}
+
+/* 📁 Projects Section */
+.projects {
+  text-align: center;
+  padding: 120px 5% 100px;
+}
+
+.projects .heading {
+  font-size: 40px;
+  margin-bottom: 30px;
+  color: #fff; /* plain heading, no glow */
+}
+
+.projects .heading span {
+  color: #22d3ee; /* accent color */
+}
+
+/* 🧩 Project Boxes */
+.projects-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.project-box {
+  position: relative;
+  width: 280px;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.project-box img {
+  width: 100%;
+  display: block;
+}
+
+.project-box .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  transition: opacity 0.4s ease;
+}
+
+.project-box:hover {
+  transform: translateY(-10px);
+}
+
+.project-box:hover .overlay {
+  opacity: 1;
+}
+
+/* Overlay text glow */
+.project-box .overlay h3,
+.project-box .overlay p {
+  text-shadow: 0 0 10px #22d3ee, 0 0 20px #22d3ee;
+}
+
+/* Explore More Button */
+.explore-more {
+  display: inline-block;
+  margin: 40px auto 0;
+  padding: 12px 30px;
+  background: #22d3ee;
+  color: #000;
+  font-weight: 600;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: 0.4s ease;
+}
+
+.explore-more:hover {
+  background: #0ff;
+  box-shadow: 0 0 15px #22d3ee, 0 0 25px rgba(34,211,238,0.5);
+}
+
+/* Category Heading */
+.category-heading {
+  text-align: center;
+  font-size: 32px;
+  color: #fff; /* plain, no glow */
+  margin: 50px 0 20px;
+}
+
+/* Featured Video Section */
+.featured-video {
+  position: relative;
+  width: 80%;
+  max-width: 800px;
+  height: auto;
+  margin: 60px auto;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+}
+
+.featured-video video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 20px;
+}
+
+/* Video content glow */
+.video-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+  padding: 0 15px;
+  z-index: 2;
+}
+
+.video-content h2,
+.video-content p {
+  color: #110f0f;
+  text-shadow: 
+      0 0 5px #22d3ee,
+      0 0 10px #22d3ee,
+      0 0 20px #22d3ee,
+      0 0 40px rgba(34, 211, 238, 0.6);
+}
+
+.video-content .btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 25px;
+  background: #22d3ee;
+  color: #000;
+  font-weight: 600;
+  border-radius: 25px;
+  text-decoration: none;
+  transition: 0.4s ease;
+}
+
+.video-content .btn:hover {
+  background: #0ff;
+  box-shadow: 0 0 15px #22d3ee, 0 0 25px rgba(34, 211, 238, 0.5);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .projects .heading { font-size: 34px; }
+  .project-box { width: 240px; }
+  .parallax { min-height: 500px; }
+  .parallax-content h2 { font-size: 40px; }
+  .parallax-content p { font-size: 18px; }
+  .featured-video { width: 90%; }
+  .video-content h2 { font-size: 36px; }
+  .video-content p { font-size: 16px; }
+}
+
+@media (max-width: 768px) {
+  .project-box { width: 80%; }
+  .parallax { min-height: 400px; }
+  .parallax-content h2 { font-size: 32px; }
+  .parallax-content p { font-size: 16px; }
+  .featured-video { width: 95%; }
+  .video-content h2 { font-size: 30px; }
+  .video-content p { font-size: 14px; }
+}
+
+@media (max-width: 480px) {
+  .projects .heading { font-size: 30px; }
+  .project-box { width: 90%; }
+  .parallax { min-height: 350px; }
+  .parallax-content h2 { font-size: 28px; }
+  .parallax-content p { font-size: 14px; }
+  .featured-video { width: 100%; }
+  .video-content h2 { font-size: 24px; }
+  .video-content p { font-size: 12px; }
+}
+
+/* My Projects Heading */
+.my-projects-heading {
+  text-align: center;
+  font-size: 42px;
+  color: #fff; /* plain, no glow */
+  margin: 40px 0 20px;
+}
+
+.my-projects-heading span {
+  color: #22d3ee;
+}
+
+/* Mobile App smaller */
+.project-box.mobile-box {
+  width: 220px;
+}
+
+/* Make other boxes slightly bigger */
+.project-box:not(.mobile-box) {
+  width: 500px;
+}
+
+/* Ensure images fit their boxes */
+.project-box img {
+  width: 100%;
+  height: auto;
+}
+
+/* Add space below last container */
+.projects-container:last-of-type {
+  margin-bottom: 80px;
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(10px);
+  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  padding: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 20px;
+  color: #fff;
+  text-decoration: none;
+  margin: 0 8px;
+  transition: 0.4s ease;
+}
+
+.footer-social a:hover {
+  background: #22d3ee;
+  box-shadow: 0 0 15px #22d3ee;
+  color: #000;
+}
+
+.footer-text {
+  color: #fff;
+  font-size: 14px;
+  text-align: center;
+  margin: 0;
+}
+
+.heading {
+    text-align: center;
+    font-size: 48px; /* bigger */
+    font-weight: 700; /* bolder */
+    margin: 60px 0;  /* more spacing above and below */
+    color: #fff; /* white for "Explore" */
+}
+
+.heading span {
+    color: #22d3ee; /* blue for "More" */
+}
+
+/* 🌟 Glow effect on hover for images and videos */
+img:hover,
+video:hover {
+    box-shadow: 0 0 15px #22d3ee, 0 0 30px rgba(34, 211, 238, 0.5);
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+    transform: translateY(-5px);
+}
+
+/* Optional: glow for project box images specifically */
+.project-box img:hover {
+    box-shadow: 0 0 20px #22d3ee, 0 0 40px rgba(34, 211, 238, 0.5);
+}
+
+
